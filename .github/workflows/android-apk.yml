@@ -32,18 +32,16 @@ jobs:
           npx cap init SEntrance com.sentrance.quiz --web-dir www
           mkdir -p www
           printf '<!doctype html><html><head><meta name="viewport" content="width=device-width, initial-scale=1"></head><body>SEntrance</body></html>' > www/index.html
-          cat > capacitor.config.ts <<'EOF'
-          import type { CapacitorConfig } from '@capacitor/cli';
-          const config: CapacitorConfig = {
-            appId: 'com.sentrance.quiz',
-            appName: 'SEntrance',
-            webDir: 'www',
-            server: {
-              url: 'https://s-entrance-quiz.ai.studio',
-              cleartext: false
+          cat > capacitor.config.json <<'EOF'
+          {
+            "appId": "com.sentrance.quiz",
+            "appName": "SEntrance",
+            "webDir": "www",
+            "server": {
+              "url": "https://s-entrance-quiz.ai.studio",
+              "cleartext": false
             }
-          };
-          export default config;
+          }
           EOF
           npx cap add android
           npx cap sync android
