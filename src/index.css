@@ -1,0 +1,247 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@theme inline {
+  --color-ui-canvas: var(--ui-canvas);
+  --color-ui-card: var(--ui-card);
+  --color-ui-subtle: var(--ui-subtle);
+  --color-ui-border: var(--ui-border);
+  --color-ui-text: var(--ui-text);
+  --color-ui-muted: var(--ui-muted);
+  --color-ui-accent: var(--ui-accent);
+  --color-ui-accent-hover: var(--ui-accent-hover);
+  --color-ui-accent-fg: var(--ui-accent-fg);
+  --color-ui-accent-soft: var(--ui-accent-soft);
+  --color-ui-accent-text: var(--ui-accent-text);
+  --color-ui-scrim: var(--ui-scrim);
+}
+
+:root,
+:root[data-color-theme="white-red"] {
+  --ui-canvas: #ffffff;
+  --ui-card: rgba(255, 255, 255, 0.96);
+  --ui-subtle: #f5f5f5;
+  --ui-border: #e5e5e5;
+  --ui-text: #0a0a0a;
+  --ui-muted: #525252;
+  --ui-accent: #dc2626;
+  --ui-accent-hover: #b91c1c;
+  --ui-accent-fg: #ffffff;
+  --ui-accent-soft: #fef2f2;
+  --ui-accent-text: #dc2626;
+  --ui-scrim: rgba(255, 255, 255, 0.84);
+}
+
+:root[data-color-theme="black-red"] {
+  --ui-canvas: #050506;
+  --ui-card: rgba(10, 10, 12, 0.93);
+  --ui-subtle: #141418;
+  --ui-border: rgba(153, 27, 27, 0.58);
+  --ui-text: #ffffff;
+  --ui-muted: #d4d4d8;
+  --ui-accent: #dc2626;
+  --ui-accent-hover: #ef4444;
+  --ui-accent-fg: #ffffff;
+  --ui-accent-soft: rgba(127, 29, 29, 0.36);
+  --ui-accent-text: #f87171;
+  --ui-scrim: rgba(0, 0, 0, 0.72);
+}
+
+:root[data-color-theme="white-black"] {
+  --ui-canvas: #ffffff;
+  --ui-card: rgba(255, 255, 255, 0.96);
+  --ui-subtle: #f4f4f5;
+  --ui-border: #d4d4d8;
+  --ui-text: #09090b;
+  --ui-muted: #52525b;
+  --ui-accent: #111111;
+  --ui-accent-hover: #27272a;
+  --ui-accent-fg: #ffffff;
+  --ui-accent-soft: #f4f4f5;
+  --ui-accent-text: #09090b;
+  --ui-scrim: rgba(255, 255, 255, 0.86);
+}
+
+:root[data-color-theme="blue-red"] {
+  --ui-canvas: #071433;
+  --ui-card: rgba(10, 26, 64, 0.93);
+  --ui-subtle: #0f2454;
+  --ui-border: rgba(59, 130, 246, 0.42);
+  --ui-text: #f8fafc;
+  --ui-muted: #cbd5e1;
+  --ui-accent: #dc2626;
+  --ui-accent-hover: #ef4444;
+  --ui-accent-fg: #ffffff;
+  --ui-accent-soft: rgba(220, 38, 38, 0.24);
+  --ui-accent-text: #f87171;
+  --ui-scrim: rgba(6, 17, 46, 0.74);
+}
+
+:root[data-color-theme="only-blue"] {
+  --ui-canvas: #071b3d;
+  --ui-card: rgba(10, 31, 68, 0.93);
+  --ui-subtle: #102d63;
+  --ui-border: rgba(56, 189, 248, 0.36);
+  --ui-text: #f8fafc;
+  --ui-muted: #bae6fd;
+  --ui-accent: #2563eb;
+  --ui-accent-hover: #3b82f6;
+  --ui-accent-fg: #ffffff;
+  --ui-accent-soft: rgba(37, 99, 235, 0.28);
+  --ui-accent-text: #60a5fa;
+  --ui-scrim: rgba(5, 20, 48, 0.74);
+}
+
+:root[data-color-theme="brown"] {
+  --ui-canvas: #1c120b;
+  --ui-card: rgba(36, 22, 14, 0.93);
+  --ui-subtle: #2e1c12;
+  --ui-border: rgba(180, 120, 72, 0.45);
+  --ui-text: #fdf8f6;
+  --ui-muted: #e7d3c5;
+  --ui-accent: #b45309;
+  --ui-accent-hover: #d97706;
+  --ui-accent-fg: #ffffff;
+  --ui-accent-soft: rgba(180, 83, 9, 0.30);
+  --ui-accent-text: #fbbf24;
+  --ui-scrim: rgba(22, 13, 8, 0.74);
+}
+
+:root[data-color-theme="blue-pink"] {
+  --ui-canvas: #0b1636;
+  --ui-card: rgba(14, 26, 62, 0.93);
+  --ui-subtle: #14265a;
+  --ui-border: rgba(236, 72, 153, 0.42);
+  --ui-text: #fdf2f8;
+  --ui-muted: #cbd5e1;
+  --ui-accent: #ec4899;
+  --ui-accent-hover: #f472b6;
+  --ui-accent-fg: #ffffff;
+  --ui-accent-soft: rgba(236, 72, 153, 0.24);
+  --ui-accent-text: #f472b6;
+  --ui-scrim: rgba(8, 15, 38, 0.74);
+}
+
+:root[data-color-theme="only-pink"] {
+  --ui-canvas: #fff0f6;
+  --ui-card: rgba(255, 245, 250, 0.96);
+  --ui-subtle: #ffe4ef;
+  --ui-border: #f9a8d4;
+  --ui-text: #500724;
+  --ui-muted: #831843;
+  --ui-accent: #db2777;
+  --ui-accent-hover: #be185d;
+  --ui-accent-fg: #ffffff;
+  --ui-accent-soft: #fce7f3;
+  --ui-accent-text: #be185d;
+  --ui-scrim: rgba(255, 232, 243, 0.80);
+}
+
+:root[data-color-theme="pink-blue"] {
+  --ui-canvas: #fff1f5;
+  --ui-card: rgba(255, 244, 248, 0.96);
+  --ui-subtle: #ffe4ec;
+  --ui-border: #f9a8d4;
+  --ui-text: #172554;
+  --ui-muted: #831843;
+  --ui-accent: #2563eb;
+  --ui-accent-hover: #1d4ed8;
+  --ui-accent-fg: #ffffff;
+  --ui-accent-soft: #dbeafe;
+  --ui-accent-text: #1d4ed8;
+  --ui-scrim: rgba(255, 236, 243, 0.80);
+}
+
+:root[data-color-theme="pink-red"] {
+  --ui-canvas: #fff1f5;
+  --ui-card: rgba(255, 242, 246, 0.96);
+  --ui-subtle: #ffe4e9;
+  --ui-border: #fda4af;
+  --ui-text: #4c0519;
+  --ui-muted: #881337;
+  --ui-accent: #dc2626;
+  --ui-accent-hover: #b91c1c;
+  --ui-accent-fg: #ffffff;
+  --ui-accent-soft: #ffe4e6;
+  --ui-accent-text: #dc2626;
+  --ui-scrim: rgba(255, 234, 240, 0.80);
+}
+
+:root[data-color-theme="pink-black"] {
+  --ui-canvas: #fff1f6;
+  --ui-card: rgba(255, 243, 248, 0.96);
+  --ui-subtle: #ffe4ef;
+  --ui-border: #f9a8d4;
+  --ui-text: #09090b;
+  --ui-muted: #3f3f46;
+  --ui-accent: #111111;
+  --ui-accent-hover: #27272a;
+  --ui-accent-fg: #ffffff;
+  --ui-accent-soft: #fce7f3;
+  --ui-accent-text: #09090b;
+  --ui-scrim: rgba(255, 232, 243, 0.80);
+}
+
+:root[data-color-theme="pink-black-frame"] {
+  --ui-canvas: #f9a8d4;
+  --ui-card: rgba(252, 231, 243, 0.92);
+  --ui-subtle: #fbcfe8;
+  --ui-border: #111111;
+  --ui-text: #09090b;
+  --ui-muted: #27272a;
+  --ui-accent: #09090b;
+  --ui-accent-hover: #27272a;
+  --ui-accent-fg: #fdf2f8;
+  --ui-accent-soft: #f9a8d4;
+  --ui-accent-text: #09090b;
+  --ui-scrim: rgba(244, 114, 182, 0.68);
+}
+
+:root[data-color-theme="blue-black"] {
+  --ui-canvas: #dbeafe;
+  --ui-card: rgba(239, 246, 255, 0.96);
+  --ui-subtle: #dbeafe;
+  --ui-border: #93c5fd;
+  --ui-text: #09090b;
+  --ui-muted: #1e3a8a;
+  --ui-accent: #111111;
+  --ui-accent-hover: #27272a;
+  --ui-accent-fg: #ffffff;
+  --ui-accent-soft: #e0f2fe;
+  --ui-accent-text: #09090b;
+  --ui-scrim: rgba(219, 234, 254, 0.80);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color-scheme: light;
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
