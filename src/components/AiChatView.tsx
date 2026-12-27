@@ -344,28 +344,16 @@ export function AiChatView({
             )
           );
         } else {
-          onUpdateSessionMessages(targetSessionId, (prev) =>
-            prev.filter((m) => m.id !== assistantId)
-          );
-        }
-      } else {
-        if (partialText.trim()) {
-          onUpdateSessionMessages(targetSessionId, (prev) =>
-            prev.map((m) =>
-              m.id === assistantId
-                ? { ...m, text: `${partialText}\n\nAI request failed: ${visibleError}` }
-                : m
-            )
-          );
-        } else {
-          onUpdateSessionMessages(targetSessionId, (prev) =>
-            prev.map((m) =>
-              m.id === assistantId
-                ? { ...m, text: `AI request failed: ${visibleError}` }
-                : m
-            )
-          );
-        }
+        // Keep technical fetch/CORS details out of the conversation transcript.
+        // Remove the empty assistant placeholder and show a simple retryable notice.
+        onUpdateSessionMessages(targetSessionId, (prev) =>
+          prev.filter((m) => m.id !== assistantId)
+        );
+        setErrorMessage(
+          /Failed to fetch|NetworkError|network|HTTP status unavailable|Offline/i.test(rawError)
+            ? 'የAI አገልግሎትን ማግኘት አልተቻለም። የኢንተርኔት ግንኙነትዎን ያረጋግጡና Retry ይጫኑ።'
+            : 'ጥያቄዎን ማስኬድ አልተቻለም። እባክዎ Retry ይጫኑ።'
+        );
       }
     } finally {
       if (rafIdRef.current !== null) {
