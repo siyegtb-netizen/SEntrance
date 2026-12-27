@@ -643,7 +643,7 @@ async function streamQuestionsFromServer(params: {
   signal?: AbortSignal;
   onChunkText: (text: string) => void;
 }): Promise<void> {
-  const response = await fetch(apiUrl('/api/gemini/stream-questions', {
+  const response = await fetch(apiUrl('/api/gemini/stream-questions'), {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     signal: params.signal,
@@ -713,7 +713,7 @@ async function generateJsonFromServer<T>(params: {
   textContent?: string;
   inlinePdfParts?: Array<{ data: string; mimeType: string }>;
 }): Promise<T> {
-  const response = await fetch(apiUrl('/api/gemini/generate-json', {
+  const response = await fetch(apiUrl('/api/gemini/generate-json'), {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(params),
@@ -1782,7 +1782,7 @@ export async function findEsslceOnlineByUnit(params: {
   unitTitle: string;
   unitSummary: string;
 }): Promise<OnlineExamSearchResult> {
-  const response = await fetch(apiUrl('/api/gemini/find-esslce-online', {
+  const response = await fetch(apiUrl('/api/gemini/find-esslce-online'), {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(params),
@@ -1883,7 +1883,7 @@ export async function predict2019ExamForUnit(params: {
   trendSummary: string;
   questions: PredictedExamQuestion[];
 }> {
-  const response = await fetch(apiUrl('/api/gemini/predict-2019-unit', {
+  const response = await fetch(apiUrl('/api/gemini/predict-2019-unit'), {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(params),
