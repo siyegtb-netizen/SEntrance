@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#111827" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="S Quiz" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" href="/favicon.ico" />
+    <link rel="shortcut icon" href="/favicon.ico" />
+    <title>S Entrance Quiz</title>
+    <meta
+      name="description"
+      content="100% offline Ethiopian University Entrance Exam practice for History, Geography & Economics (2016–2018 E.C. Rounds) with Instant Scoring, Flashcards & Ask AI."
+    />
+    <meta property="og:title" content="S Entrance Quiz" />
+    <meta
+      property="og:description"
+      content="100% offline Ethiopian University Entrance Exam practice for History, Geography & Economics (2016–2018 E.C. Rounds) with Instant Scoring, Flashcards & Ask AI."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var darkThemes = {
+            'black-red': true,
+            'blue-red': true,
+            'only-blue': true,
+            'brown': true,
+            'blue-pink': true
+          };
+          var savedPalette = localStorage.getItem('s-entrance-quiz-color-theme-v1');
+          var savedMode = localStorage.getItem('s-entrance-quiz-theme');
+          var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var activePalette = savedPalette || (savedMode === 'dark' || (!savedMode && prefersDark) ? 'black-red' : 'white-red');
+          document.documentElement.setAttribute('data-color-theme', activePalette);
+          if (darkThemes[activePalette]) {
+            document.documentElement.classList.add('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <script type="module" crossorigin src="/assets/index-ZWCA9ugV.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-BFT7-kgZ.css">
+  <link rel="manifest" href="/manifest.json"></head>
+  <body class="bg-ui-canvas text-ui-text antialiased">
+    <div id="root"></div>
+  </body>
+</html>

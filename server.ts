@@ -1166,6 +1166,16 @@ async function startServer() {
     }
   });
 
+  app.get('/download/SEntrance.apk', (_req: Request, res: Response) => {
+    const apkPath = path.resolve(__dirname, 'downloads', 'SEntrance.apk');
+    if (fs.existsSync(apkPath)) {
+      res.setHeader('Content-Type', 'application/vnd.android.package-archive');
+      res.download(apkPath, 'SEntrance.apk');
+    } else {
+      res.status(404).send('SEntrance.apk not found.');
+    }
+  });
+
   if (process.env.NODE_ENV !== 'production') {
     const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({

@@ -81,6 +81,7 @@ import {
   saveCustomBackground,
   saveCustomBackgroundDim,
 } from './utils/customBackgroundStorage';
+import { registerAndroidBackHandler } from './utils/androidBridge';
 import { loadStudyNotes } from './utils/studyNotesStorage';
 import {
   BUILTIN_EXAM_BANK,
@@ -1237,6 +1238,41 @@ export default function App() {
       window.removeEventListener('blur', handleFlushProgress);
     };
   }, [persistLiveQuizProgress]);
+
+  useEffect(() => {
+    return registerAndroidBackHandler(() => {
+      if (showBackgroundModal) {
+        setShowBackgroundModal(false);
+        return true;
+      }
+      if (showColorModal) {
+        setShowColorModal(false);
+        return true;
+      }
+      if (
+        screen === 'quiz' ||
+        screen === 'summary' ||
+        screen === 'notes' ||
+        screen === 'ask'
+      ) {
+        persistLiveQuizProgress();
+        setScreen(quizOrigin);
+        return true;
+      }
+      if (screen !== 'dashboard') {
+        persistLiveQuizProgress();
+        setScreen('dashboard');
+        return true;
+      }
+      return false;
+    });
+  }, [
+    showBackgroundModal,
+    showColorModal,
+    screen,
+    quizOrigin,
+    persistLiveQuizProgress,
+  ]);
 
   const isLockedChatLayout = screen === 'ai-chat';
 
