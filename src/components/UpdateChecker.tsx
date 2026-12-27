@@ -23,14 +23,12 @@ function compareVersions(left: string, right: string): number {
 
 export function UpdateChecker() {
   const [update, setUpdate] = useState<AvailableUpdate | null>(null);
-  const [checking, setChecking] = useState(false);
 
   useEffect(() => {
     let active = true;
 
     const checkForUpdate = async () => {
       if (typeof navigator !== 'undefined' && !navigator.onLine) return;
-      setChecking(true);
       try {
         const response = await fetch(RELEASE_API, {
           headers: { Accept: 'application/vnd.github+json' },
@@ -45,8 +43,8 @@ export function UpdateChecker() {
         };
         const body = release.body ?? '';
         const versionMatch =
-          body.match(/(?:^|\\n)Version:\\s*v?([0-9]+(?:\\.[0-9]+){1,2})/i) ??
-          release.name?.match(/v?([0-9]+(?:\\.[0-9]+){1,2})/i);
+          body.match(/Version:\s*v?([0-9]+(?:\.[0-9]+){1,2})/i) ??
+          release.name?.match(/v?([0-9]+(?:\.[0-9]+){1,2})/i);
         const latestVersion = versionMatch?.[1];
         const apk = release.assets?.find((asset) =>
           asset.name?.toLowerCase().endsWith('.apk')
@@ -61,13 +59,12 @@ export function UpdateChecker() {
           setUpdate({
             version: latestVersion,
             downloadUrl: apk.browser_download_url,
-            notes: body.replace(/^Version:.*(?:\\r?\\n)?/im, '').trim(),
+            notes: body.replace(/^Version:.*\r?\n?/im, '').trim(),
           });
         }
       } catch {
         // Update checks are optional; the app remains usable if GitHub is unavailable.
       } finally {
-        if (active) setChecking(false);
       }
     };
 
