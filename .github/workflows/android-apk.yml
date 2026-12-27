@@ -38,8 +38,6 @@ jobs:
           npm init -y
           npm install @capacitor/core@6.2.0 @capacitor/cli@6.2.0 @capacitor/android@6.2.0
           npx cap init SEntrance com.sentrance.quiz --web-dir ../dist
-          # Capacitor init creates a TypeScript config by default. Remove it so
-          # the CLI reads the explicit JSON config below (avoids TS loader errors).
           rm -f capacitor.config.ts capacitor.config.js
           cat > capacitor.config.json <<'EOF'
           {
@@ -91,25 +89,91 @@ jobs:
                       file.unlink()
           PY
 
-      - name: Build debug APK
+      - name: Configure app version and release signing
+        id: signing
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+
+          gradle = Path("android-wrapper/android/app/build.gradle")
+          content = gradle.read_text()
+          content = content.replace("versionCode 1", "versionCode 2")
+          content = content.replace('versionName "1.0"', 'versionName "1.0.1"')
+          gradle.write_text(content)
+          PY
+
+          if [ -n "$ANDROID_KEYSTORE_BASE64" ] && [ -n "$ANDROID_KEYSTORE_PASSWORD" ] && [ -n "$ANDROID_KEY_ALIAS" ] && [ -n "$ANDROID_KEY_PASSWORD" ]; then
+            printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode > android-wrapper/android/app/release-key.jks
+            python - <<'PY'
+          from pathlib import Path
+          gradle = Path("android-wrapper/android/app/build.gradle")
+          content = gradle.read_text()
+          signing = '''    signingConfigs {
+                  release {
+                      storeFile file("release-key.jks")
+                      storeType "JKS"
+                      storePassword System.getenv("ANDROID_KEYSTORE_PASSWORD")
+                      keyAlias System.getenv("ANDROID_KEY_ALIAS")
+                      keyPassword System.getenv("ANDROID_KEY_PASSWORD")
+                  }
+              }
+          '''
+          content = content.replace("    buildTypes {", signing + "    buildTypes {")
+          content = content.replace("        release {", "        release {\n            signingConfig signingConfigs.release", 1)
+          gradle.write_text(content)
+          PY
+            echo "available=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "available=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::Signing secrets are not configured. A debug APK will be built for testing only; no update release will be published."
+          fi
+
+      - name: Build signed release APK
+        if: steps.signing.outputs.available == 'true'
+        env:
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          cd android-wrapper/android
+          chmod +x gradlew
+          ./gradlew assembleRelease
+          cp app/build/outputs/apk/release/app-release.apk ../SEntrance-v1.0.1.apk
+
+      - name: Build debug APK for setup testing only
+        if: steps.signing.outputs.available != 'true'
         run: |
           cd android-wrapper/android
           chmod +x gradlew
           ./gradlew assembleDebug
+          cp app/build/outputs/apk/debug/app-debug.apk ../SEntrance-v1.0.1-DEBUG.apk
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: SEntrance-Android-APK
-          path: android-wrapper/android/app/build/outputs/apk/debug/app-debug.apk
+          name: SEntrance-Android-v1.0.1
+          path: android-wrapper/SEntrance-v1.0.1*.apk
+          if-no-files-found: error
 
-      - name: Publish direct APK download
+      - name: Publish signed update release
+        if: steps.signing.outputs.available == 'true'
         uses: softprops/action-gh-release@v2
         with:
           tag_name: android-latest
           target_commitish: main
-          name: SEntrance Android APK
+          name: SEntrance Android APK v1.0.1
+          body: |
+            Version: 1.0.1
+
+            What's new:
+            - Added in-app update notifications.
+            - Improved AI chat response efficiency and concise streaming replies.
           prerelease: true
           make_latest: false
-          files: android-wrapper/android/app/build/outputs/apk/debug/app-debug.apk
+          files: android-wrapper/SEntrance-v1.0.1.apk
           fail_on_unmatched_files: true
