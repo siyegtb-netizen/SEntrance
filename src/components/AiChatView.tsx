@@ -328,8 +328,12 @@ export function AiChatView({
             : m
         )
       );
-    } catch {
+    } catch (err) {
       const partialText = streamTextBufferRef.current;
+      const rawError = err instanceof Error ? err.message : String(err ?? 'Unknown request error');
+      const visibleError = /^HTTP\\s+\\d+/i.test(rawError)
+        ? rawError
+        : `HTTP status unavailable: ${rawError}`;
       if (controller.signal.aborted) {
         if (partialText.trim()) {
           onUpdateSessionMessages(targetSessionId, (prev) =>
@@ -352,13 +356,11 @@ export function AiChatView({
             )
           );
         } else {
-          const offlineHint =
-            typeof navigator !== 'undefined' && !navigator.onLine
-              ? 'You are currently offline. Ask AI requires an internet connection, while all 2016–2018 E.C. History, Geography & Economics exams and flashcards remain 100% available offline.'
-              : 'The AI service is momentarily busy after automatic retries. Tap Regenerate below to try again right away.';
           onUpdateSessionMessages(targetSessionId, (prev) =>
             prev.map((m) =>
-              m.id === assistantId ? { ...m, text: offlineHint } : m
+              m.id === assistantId
+                ? { ...m, text: `AI request failed: ${visibleError}` }
+                : m
             )
           );
         }
