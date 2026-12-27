@@ -28,7 +28,7 @@ jobs:
 
       - name: Build the actual SEntrance web app
         run: |
-          npm install --no-audit --no-fund
+          npm install --legacy-peer-deps --no-audit --no-fund
           npm run build
 
       - name: Create Capacitor Android app with bundled offline web assets
