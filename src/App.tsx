@@ -21,6 +21,7 @@ import { RemindersView } from './components/RemindersView';
 import { ShortNotesView } from './components/ShortNotesView';
 import { StudyNotesCompanionView } from './components/StudyNotesCompanionView';
 import { TopNav } from './components/TopNav';
+import { UpdateChecker } from './components/UpdateChecker';
 import {
   ENGLISH_SAT_QUESTIONS,
   loadEnglishSatProgress,
@@ -1816,6 +1817,7 @@ export default function App() {
       ) : null}
 
         <DeveloperFeedback currentScreen={screen} />
+        <UpdateChecker />
         <OfflineIndicator />
       </div>
     </div>
