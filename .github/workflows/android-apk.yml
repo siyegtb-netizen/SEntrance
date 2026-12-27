@@ -5,6 +5,9 @@ on:
   push:
     branches: [main]
 
+permissions:
+  contents: write
+
 jobs:
   build-apk:
     runs-on: ubuntu-latest
@@ -75,7 +78,6 @@ jobs:
               icon.save(target / "ic_launcher.png", optimize=True)
               icon.save(target / "ic_launcher_round.png", optimize=True)
 
-          # Use the supplied full artwork, including its lettering, as the launcher icon.
           adaptive = res / "mipmap-anydpi-v26"
           if adaptive.exists():
               for name in ("ic_launcher.xml", "ic_launcher_round.xml"):
@@ -90,8 +92,19 @@ jobs:
           chmod +x gradlew
           ./gradlew assembleDebug
 
-      - name: Upload APK
+      - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: SEntrance-Android-APK
           path: android-wrapper/android/app/build/outputs/apk/debug/app-debug.apk
+
+      - name: Publish direct APK download
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: android-latest
+          target_commitish: main
+          name: SEntrance Android APK
+          prerelease: true
+          make_latest: false
+          files: android-wrapper/android/app/build/outputs/apk/debug/app-debug.apk
+          fail_on_unmatched_files: true
