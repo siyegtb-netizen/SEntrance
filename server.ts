@@ -886,13 +886,16 @@ async function startServer() {
         break;
     }
 
-    const trendBlueprint = getArchiveTrendBlueprint();
     const wantsArchiveOrPrediction =
       focusMode === 'predict-2019' ||
       focusMode === 'question-style' ||
       /\b(question|questions|quiz|test|mcq|predict|prediction|2016|2017|2018|2019|sample|example|past|paper)\b/i.test(
         retrievalQuery || ''
       );
+
+    const trendBlueprint = wantsArchiveOrPrediction
+      ? getArchiveTrendBlueprint()
+      : '';
 
     const matchedArchive =
       retrievalQuery && wantsArchiveOrPrediction
@@ -1060,6 +1063,8 @@ async function startServer() {
           config: {
             ...(useSearch ? { tools: [{ googleSearch: {} }] } : {}),
             thinkingConfig: { thinkingLevel },
+            // Keep ordinary tutor replies focused and avoid unnecessarily long generations.
+            maxOutputTokens: 1200,
             systemInstruction: chatSystemInstruction,
             abortSignal: signal,
           },
