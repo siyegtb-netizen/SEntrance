@@ -113,6 +113,7 @@ jobs:
           from pathlib import Path
           gradle = Path("android-wrapper/android/app/build.gradle")
           content = gradle.read_text()
+          marker = "    buildTypes {\n        release {"
           signing = '''    signingConfigs {
                   release {
                       storeFile file("release-key.jks")
@@ -123,9 +124,10 @@ jobs:
                   }
               }
           '''
-          content = content.replace("    buildTypes {", signing + "    buildTypes {")
-          content = content.replace("        release {", "        release {\n            signingConfig signingConfigs.release", 1)
-          gradle.write_text(content)
+          replacement = signing + "    buildTypes {\n        release {\n            signingConfig signingConfigs.release"
+          if marker not in content:
+              raise SystemExit("Could not locate generated Gradle release block.")
+          gradle.write_text(content.replace(marker, replacement, 1))
           PY
             echo "available=true" >> "$GITHUB_OUTPUT"
           else
