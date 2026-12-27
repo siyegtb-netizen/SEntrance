@@ -366,6 +366,29 @@ const PREDICT_2019_SCHEMA = {
 async function startServer() {
   getArchiveTrendBlueprint();
   const app = express();
+  // Allow the Android Capacitor WebView to call the hosted API.
+  // The browser build remains same-origin; native WebView requests originate from localhost.
+  const allowedApiOrigins = new Set([
+    'https://localhost',
+    'http://localhost',
+    'capacitor://localhost',
+    'https://s-entrance-quiz.ai.studio',
+  ]);
+  app.use((req: Request, res: Response, next) => {
+    const origin = req.headers.origin;
+    if (origin && allowedApiOrigins.has(origin)) {
+      res.setHeader('Access-Control-Allow-Origin', origin);
+      res.setHeader('Vary', 'Origin');
+      res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
+      res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');
+    }
+    if (req.method === 'OPTIONS') {
+      res.status(204).end();
+      return;
+    }
+    next();
+  });
+
   app.use(express.json({ limit: '35mb' }));
 
   app.post('/api/gemini/stream-questions', async (req: Request, res: Response) => {
