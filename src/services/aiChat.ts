@@ -1,3 +1,4 @@
+import { apiUrl } from './apiUrl';
 import type {
   AiChatMessage,
   AiChatSpecialistContext,
@@ -69,7 +70,7 @@ async function runSingleStreamAttempt(params: {
   onChunk: (deltaText: string) => void;
   onSources?: (sources: OnlineSearchSource[]) => void;
 }): Promise<string> {
-  const response = await fetch('/api/gemini/chat-stream', {
+  const response = await fetch(apiUrl('/api/gemini/chat-stream'), {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
