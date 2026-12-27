@@ -331,7 +331,7 @@ export function AiChatView({
     } catch (err) {
       const partialText = streamTextBufferRef.current;
       const rawError = err instanceof Error ? err.message : String(err ?? 'Unknown request error');
-      const visibleError = /^HTTP\\s+\\d+/i.test(rawError)
+      const visibleError = /^HTTP\s+\d+/i.test(rawError)
         ? rawError
         : `HTTP status unavailable: ${rawError}`;
       if (controller.signal.aborted) {
@@ -352,7 +352,9 @@ export function AiChatView({
         if (partialText.trim()) {
           onUpdateSessionMessages(targetSessionId, (prev) =>
             prev.map((m) =>
-              m.id === assistantId ? { ...m, text: partialText } : m
+              m.id === assistantId
+                ? { ...m, text: `${partialText}\n\nAI request failed: ${visibleError}` }
+                : m
             )
           );
         } else {
