@@ -38,6 +38,9 @@ jobs:
           npm init -y
           npm install @capacitor/core@6.2.0 @capacitor/cli@6.2.0 @capacitor/android@6.2.0
           npx cap init SEntrance com.sentrance.quiz --web-dir ../dist
+          # Capacitor init creates a TypeScript config by default. Remove it so
+          # the CLI reads the explicit JSON config below (avoids TS loader errors).
+          rm -f capacitor.config.ts capacitor.config.js
           cat > capacitor.config.json <<'EOF'
           {
             "appId": "com.sentrance.quiz",
