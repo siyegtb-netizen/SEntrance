@@ -70,6 +70,10 @@ async function runSingleStreamAttempt(params: {
   onChunk: (deltaText: string) => void;
   onSources?: (sources: OnlineSearchSource[]) => void;
 }): Promise<string> {
+  if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+    throw new Error('Offline: no internet connection. HTTP status unavailable.');
+  }
+
   const response = await fetch(apiUrl('/api/gemini/chat-stream'), {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
@@ -83,18 +87,27 @@ async function runSingleStreamAttempt(params: {
   });
 
   if (!response.ok) {
-    let errorMessage = `Request failed (${response.status})`;
+    let errorMessage = '';
     try {
-      const errData = (await response.json()) as { error?: string };
-      if (errData?.error) errorMessage = errData.error;
+      const responseText = await response.text();
+      if (responseText) {
+        try {
+          const errData = JSON.parse(responseText) as { error?: string; message?: string };
+          errorMessage = errData?.error || errData?.message || responseText;
+        } catch {
+          errorMessage = responseText;
+        }
+      }
     } catch {
-      // Ignore parse fallback
+      // Keep the HTTP status even if the response body cannot be read.
     }
-    throw new Error(errorMessage);
+    throw new Error(
+      `HTTP ${response.status} ${response.statusText}: ${errorMessage || 'Request failed without an error body.'}`.trim()
+    );
   }
 
   if (!response.body) {
-    throw new Error('Streaming response body is unavailable.');
+    throw new Error(`HTTP ${response.status} ${response.statusText}: streaming response body is unavailable.`.trim());
   }
 
   const reader = response.body.getReader();
@@ -132,7 +145,7 @@ async function runSingleStreamAttempt(params: {
     ) {
       params.onSources(event.sources);
     } else if (event.type === 'error') {
-      throw new Error(event.error || 'AI service returned an error.');
+      throw new Error(`HTTP ${response.status} ${response.statusText} (stream error): ${event.error || 'AI service returned an error.'}`.trim());
     }
   };
 
