@@ -789,12 +789,13 @@ async function startServer() {
       ].join('\n');
 
       const response = await ai.models.generateContent({
-        model: GROUNDED_MODEL,
+        // Flash-Lite supports Google Search grounding and reduces latency.
+        model: FAST_MODEL,
         contents: searchPrompt,
         config: {
           tools: [{ googleSearch: {} }],
           thinkingConfig: {
-            thinkingLevel: ThinkingLevel.LOW,
+            thinkingLevel: ThinkingLevel.MINIMAL,
           },
           systemInstruction:
             'You are an Ethiopian National Exam (ESSLCE) researcher. Never fabricate exam questions. Only report real 2016-2018 E.C. questions found via Google Search, tagged with exact Year, Round, and Question Number.',
@@ -1109,9 +1110,11 @@ async function startServer() {
 
       const selected = useSearch
         ? {
-            model: GROUNDED_MODEL,
-            thinkingLevel: ThinkingLevel.LOW,
-            usedFast: false,
+            // Use the low-latency Flash-Lite model for grounded chat too.
+            // The existing overload handler below still falls back safely.
+            model: FAST_MODEL,
+            thinkingLevel: ThinkingLevel.MINIMAL,
+            usedFast: true,
           }
         : pickFastOrFallbackModel();
 
