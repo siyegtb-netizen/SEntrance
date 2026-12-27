@@ -46,6 +46,44 @@ jobs:
           npx cap add android
           npx cap sync android
 
+      - name: Apply uploaded SEntrance launcher icon
+        run: |
+          python -m pip install --quiet pillow
+          python - <<'PY'
+          from PIL import Image
+          from pathlib import Path
+
+          source = Image.open("20261227_003904.jpg").convert("RGB")
+          if source.width != source.height:
+              side = min(source.size)
+              left = (source.width - side) // 2
+              top = (source.height - side) // 2
+              source = source.crop((left, top, left + side, top + side))
+
+          sizes = {
+              "mipmap-mdpi": 48,
+              "mipmap-hdpi": 72,
+              "mipmap-xhdpi": 96,
+              "mipmap-xxhdpi": 144,
+              "mipmap-xxxhdpi": 192,
+          }
+          res = Path("android-wrapper/android/app/src/main/res")
+          for folder, size in sizes.items():
+              target = res / folder
+              target.mkdir(parents=True, exist_ok=True)
+              icon = source.resize((size, size), Image.Resampling.LANCZOS)
+              icon.save(target / "ic_launcher.png", optimize=True)
+              icon.save(target / "ic_launcher_round.png", optimize=True)
+
+          # Use the supplied full artwork, including its lettering, as the launcher icon.
+          adaptive = res / "mipmap-anydpi-v26"
+          if adaptive.exists():
+              for name in ("ic_launcher.xml", "ic_launcher_round.xml"):
+                  file = adaptive / name
+                  if file.exists():
+                      file.unlink()
+          PY
+
       - name: Build debug APK
         run: |
           cd android-wrapper/android
