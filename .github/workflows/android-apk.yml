@@ -18,7 +18,7 @@ jobs:
       - name: Set up Node
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
 
       - name: Set up Java
         uses: actions/setup-java@v4
@@ -26,22 +26,24 @@ jobs:
           distribution: temurin
           java-version: 21
 
-      - name: Create Capacitor Android wrapper
+      - name: Build the actual SEntrance web app
+        run: |
+          npm install --no-audit --no-fund
+          npm run build
+
+      - name: Create Capacitor Android app with bundled offline web assets
         run: |
           mkdir -p android-wrapper
           cd android-wrapper
           npm init -y
-          npm install @capacitor/core @capacitor/cli @capacitor/android
-          npx cap init SEntrance com.sentrance.quiz --web-dir www
-          mkdir -p www
-          printf '<!doctype html><html><head><meta name="viewport" content="width=device-width, initial-scale=1"></head><body>SEntrance</body></html>' > www/index.html
+          npm install @capacitor/core@6.2.0 @capacitor/cli@6.2.0 @capacitor/android@6.2.0
+          npx cap init SEntrance com.sentrance.quiz --web-dir ../dist
           cat > capacitor.config.json <<'EOF'
           {
             "appId": "com.sentrance.quiz",
             "appName": "SEntrance",
-            "webDir": "www",
+            "webDir": "../dist",
             "server": {
-              "url": "https://s-entrance-quiz.ai.studio",
               "cleartext": false
             }
           }
